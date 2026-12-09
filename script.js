@@ -352,10 +352,6 @@
                 src: "assets/smirk.png",
                 alt: "Hand-drawn illustration of Dika with a confident smirk"
             },
-            "punch": {
-                src: "assets/punch.png",
-                alt: "Hand-drawn illustration of Dika giving an energetic fist bump"
-            },
             "think": {
                 src: "assets/think.png",
                 alt: "Hand-drawn illustration of Dika thinking deeply with hand on chin"
@@ -366,42 +362,51 @@
             }
         };
 
-        // 25 tailored expression + message pairs grounded in Dika's real projects, craft, and personality
+        const TOPIC_ICONS = {
+            youtube: `<svg class="mini-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 8.001a2.75 2.75 0 0 0-1.94-1.95C18.15 5.6 12 5.6 12 5.6s-6.15 0-7.86.45A2.75 2.75 0 0 0 2.2 8C1.75 9.72 1.75 12 1.75 12s0 2.28.45 4a2.75 2.75 0 0 0 1.94 1.95c1.71.45 7.86.45 7.86.45s6.15 0 7.86-.45A2.75 2.75 0 0 0 21.8 16c.45-1.72.45-4 .45-4s0-2.28-.45-4zM10 14.8V9.2l4.8 2.8L10 14.8z"/></svg>`,
+            rust: `<svg class="mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"></path></svg>`,
+            playstore: `<svg class="mini-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.4c-.36.38-.6.96-.6 1.72v15.76c0 .76.24 1.34.6 1.72l.09.08 8.83-8.83v-.2L3.69 2.32l-.09.08zm11.86 11.86-2.94-2.94v-.2l2.94-2.94.07.04 3.49 1.98c1 .56 1 1.49 0 2.06l-3.49 1.98-.07.02zM15.53 14.22l-3.01-3.01L3.69 20.04c.33.35.87.39 1.49.04l10.35-5.86zm0-4.44L5.18 3.92c-.62-.35-1.16-.31-1.49.04l8.83 8.83 3.01-3.01z"/></svg>`,
+            art: `<svg class="mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.2" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r="1.2" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r="1.2" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r="1.2" fill="currentColor"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"></path></svg>`,
+            game: `<svg class="mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="12" x2="10" y2="12"></line><line x1="8" y1="10" x2="8" y2="14"></line><line x1="15" y1="13" x2="15.01" y2="13"></line><line x1="18" y1="11" x2="18.01" y2="11"></line><rect x="2" y="6" width="20" height="12" rx="4"></rect></svg>`,
+            ai: `<svg class="mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"></circle><circle cx="5" cy="18" r="2.5"></circle><circle cx="19" cy="18" r="2.5"></circle><path d="M10.8 7.2L6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"></path></svg>`,
+            api: `<svg class="mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"></path></svg>`,
+            award: `<svg class="mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>`
+        };
+
+        // 25 tailored expression + message + topic-icon pairs across the 4 consistent front-facing sprites
         const DIALOGUE_PAIRS = [
-            // point-me (5)
-            { expression: "point-me", bubble: "Hey! I'm Dika — tap me or poke around the studio!" },
-            { expression: "point-me", bubble: "Best Graduate in Informatics from UKMC Palembang — still asking 'why' every day." },
-            { expression: "point-me", bubble: "Yes, I drew every single expression you're seeing right now by hand." },
-            { expression: "point-me", bubble: "Led a 5-person dev team delivering web apps for 4 MSMEs and 2 enterprise clients." },
-            { expression: "point-me", bubble: "Game Designer, 2D Artist, Systems Builder — why pick only one lane?" },
+            // point-me (7)
+            { expression: "point-me", topic: "award", bubble: "Hey! I'm Dika — tap me or poke around the studio!" },
+            { expression: "point-me", topic: "award", bubble: "Best Graduate in Informatics (GPA 3.86/4.00) — still asking 'why' every day." },
+            { expression: "point-me", topic: "art", bubble: "Yes, I drew every single expression you're seeing right now by hand." },
+            { expression: "point-me", topic: "api", bubble: "Led a 5-person dev team shipping 4 MSME POS apps, an Enterprise DMS, and QR Attendance." },
+            { expression: "point-me", topic: "game", bubble: "Game Designer, 2D Artist, Backend & Rust Builder — why pick only one lane?" },
+            { expression: "point-me", topic: "playstore", bubble: "Engineered the backend & SQL database for Rasaku on Google Play Store!" },
+            { expression: "point-me", topic: "ai", bubble: "Published in JATI Vol. 10 No. 4 — Multi-Agent GOBT coordination in RPGs!" },
 
-            // think (5)
-            { expression: "think", bubble: "Building CodeLibrary in 100% hand-written Rust + GPUI — zero vibe-coding." },
-            { expression: "think", bubble: "What if NPCs used Behavior Trees, Utility, Auctions, AND GOAP together?" },
-            { expression: "think", bubble: "Designing native desktop apps that feel snappy on Linux, Windows, and macOS." },
-            { expression: "think", bubble: "Learning Rust from first principles: ownership, lifetimes, and clean architecture." },
-            { expression: "think", bubble: "Why do NPCs walk slower than your run speed, yet faster than your walk?" },
+            // think (6)
+            { expression: "think", topic: "rust", bubble: "Building CodeLibrary in 100% hand-written Rust + GPUI — zero vibe-coding." },
+            { expression: "think", topic: "ai", bubble: "What if RPG NPCs combined Behavior Trees, Utility, Auctions, AND GOAP?" },
+            { expression: "think", topic: "rust", bubble: "Designing native desktop apps that feel snappy on Linux, Windows, and macOS." },
+            { expression: "think", topic: "rust", bubble: "Learning Rust from first principles: ownership, lifetimes, and clean architecture." },
+            { expression: "think", topic: "youtube", bubble: "Why do NPCs walk slower than your run speed, yet faster than your walk?" },
+            { expression: "think", topic: "api", bubble: "Backend & database design: clean schemas today save 100 headaches tomorrow." },
 
-            // punch (5)
-            { expression: "punch", bubble: "Sumask won Best Game at Global Game Jam Palembang 2026! Let's go!" },
-            { expression: "punch", bubble: "Shipped Rasaku on Google Play Store — real cooking recipes in your pocket!" },
-            { expression: "punch", bubble: "Designed Sumask's card-deck dance battles AND illustrated the 2D art!" },
-            { expression: "punch", bubble: "Published in JATI Vol. 10 No. 4 — Multi-Agent GOBT coordination in RPGs!" },
-            { expression: "punch", bubble: "48 hours, one pixel theater stage, card-deck combos — game jams hit different!" },
+            // smirk (6)
+            { expression: "smirk", topic: "youtube", bubble: "Good games don't need tutorials — watch the essay on @Andreanove." },
+            { expression: "smirk", topic: "youtube", bubble: "I finally started my dream game (and honestly, you should too)." },
+            { expression: "smirk", topic: "rust", bubble: "Steam Library, but for your local coding projects — that's CodeLibrary." },
+            { expression: "smirk", topic: "api", bubble: "Contributed to SynClass: 18+ REST endpoints, JWT auth, and Supabase RLS." },
+            { expression: "smirk", topic: "art", bubble: "Scroll down to #art to see DrawMySelf, Coby, and Tenten by @mocrents!" },
+            { expression: "smirk", topic: "game", bubble: "Sumask won Best Game at Global Game Jam Palembang 2026 — 48 hours well spent!" },
 
-            // smirk (5)
-            { expression: "smirk", bubble: "Good games don't need tutorials — watch the breakdown on @Andreanove." },
-            { expression: "smirk", bubble: "I finally started my dream game (and honestly, you should too)." },
-            { expression: "smirk", bubble: "Steam Library, but for your local coding projects — that's CodeLibrary." },
-            { expression: "smirk", bubble: "Contributed to SynClass: 18+ REST endpoints, JWT auth, and Supabase RLS." },
-            { expression: "smirk", bubble: "Scroll down to #art if you want to see my golden-hour self-portrait!" },
-
-            // flat (5)
-            { expression: "flat", bubble: "When the Rust borrow checker rejects your lifetime annotations... again." },
-            { expression: "flat", bubble: "Two RPG farmers fighting over the same crop plot — that's why I built Auction MAS." },
-            { expression: "flat", bubble: "Me staring at a 2 AM bug before realizing it was a missing semicolon." },
-            { expression: "flat", bubble: "Drawing hands is almost as hard as debugging multi-agent race conditions." },
-            { expression: "flat", bubble: "Me watching someone skip the tutorial... and immediately get stuck." }
+            // flat (6)
+            { expression: "flat", topic: "rust", bubble: "When the Rust borrow checker rejects your lifetime annotations... again." },
+            { expression: "flat", topic: "ai", bubble: "Two RPG farmers fighting over one crop plot — that's why I built Auction MAS." },
+            { expression: "flat", topic: "api", bubble: "Me staring at a 2 AM SQL query before realizing a missing JOIN condition." },
+            { expression: "flat", topic: "art", bubble: "Drawing hands is almost as hard as debugging multi-agent race conditions." },
+            { expression: "flat", topic: "youtube", bubble: "Me watching someone skip the tutorial... and immediately get stuck." },
+            { expression: "flat", topic: "playstore", bubble: "Checking Google Play Console at 1 AM hoping the app review finally passed." }
         ];
 
         const AUTO_CYCLE_MS = 5000;
@@ -426,12 +431,25 @@
             }, 260);
         }
 
-        function showExpression(key, customBubble) {
+        function renderBubble(text, topic) {
+            bubbleEl.innerHTML = "";
+            if (topic && TOPIC_ICONS[topic]) {
+                const iconWrap = document.createElement("span");
+                iconWrap.className = `bubble-icon-wrap bubble-icon-wrap--${topic}`;
+                iconWrap.innerHTML = TOPIC_ICONS[topic];
+                bubbleEl.appendChild(iconWrap);
+            }
+            const textSpan = document.createElement("span");
+            textSpan.textContent = text;
+            bubbleEl.appendChild(textSpan);
+        }
+
+        function showExpression(key, customBubble, topic) {
             const sprite = SPRITES[key];
             if (!sprite) return;
             avatarImg.src = sprite.src;
             avatarImg.alt = sprite.alt;
-            bubbleEl.textContent = customBubble;
+            renderBubble(customBubble, topic);
             triggerBoing();
         }
 
@@ -453,7 +471,7 @@
                 currentPairIndex = pickNextPairIndex();
                 const pair = DIALOGUE_PAIRS[currentPairIndex];
                 focusChips.forEach((c) => c.classList.remove("is-active"));
-                showExpression(pair.expression, pair.bubble);
+                showExpression(pair.expression, pair.bubble, pair.topic);
             }, AUTO_CYCLE_MS);
         }
 
@@ -461,7 +479,7 @@
             currentPairIndex = pickNextPairIndex();
             const pair = DIALOGUE_PAIRS[currentPairIndex];
             focusChips.forEach((c) => c.classList.remove("is-active"));
-            showExpression(pair.expression, pair.bubble);
+            showExpression(pair.expression, pair.bubble, pair.topic);
             resetAutoCycle();
         });
 
@@ -469,7 +487,7 @@
             const activate = (fromClick) => {
                 focusChips.forEach((c) => c.classList.remove("is-active"));
                 chip.classList.add("is-active");
-                showExpression(chip.dataset.expression, chip.dataset.bubble);
+                showExpression(chip.dataset.expression, chip.dataset.bubble, chip.dataset.topic);
                 resetAutoCycle();
                 if (fromClick && typeof spawnJuiceBurst === "function") {
                     const rect = stageBtn.getBoundingClientRect();
@@ -490,6 +508,7 @@
             }
         });
 
+        renderBubble(DIALOGUE_PAIRS[0].bubble, DIALOGUE_PAIRS[0].topic);
         resetAutoCycle();
 
         // Smooth Koji-like cursor parallax + spring lean
@@ -839,9 +858,11 @@
                 facade.dataset.loaded = "true";
                 facade.innerHTML = `
                     <iframe
-                        src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0"
+                        src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1"
                         title="${title}"
+                        frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
                         allowfullscreen
                     ></iframe>
                 `;

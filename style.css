@@ -678,22 +678,61 @@ main {
     min-height: 410px;
 }
 
+.mini-icon {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.mini-icon--rust { color: var(--accent-rust); }
+.mini-icon--amber { color: var(--accent-amber); }
+.mini-icon--blue { color: var(--accent-blue); }
+.mini-icon--yt { color: var(--accent-yt); }
+.mini-icon--play { color: #16a34a; }
+
 .floating-speech {
     position: relative;
     z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
     background: rgba(255, 255, 255, 0.96);
     border: 1.5px solid var(--ink);
     border-radius: 18px;
-    padding: 11px 18px;
-    font-size: 0.86rem;
+    padding: 11px 16px;
+    font-size: 0.85rem;
     font-weight: 600;
     color: var(--ink);
-    text-align: center;
-    max-width: 330px;
+    text-align: left;
+    max-width: 348px;
     box-shadow: 0 6px 20px rgba(20, 25, 22, 0.08);
     margin-bottom: -10px;
     transition: transform 0.28s var(--spring), opacity 0.2s ease;
 }
+
+.bubble-icon-wrap {
+    width: 26px;
+    height: 26px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+}
+
+.bubble-icon-wrap--youtube { background: var(--accent-yt-soft); color: var(--accent-yt); border-color: #fca5a5; }
+.bubble-icon-wrap--rust { background: var(--accent-rust-soft); color: var(--accent-rust); border-color: #fdba74; }
+.bubble-icon-wrap--playstore { background: #dcfce7; color: #15803d; border-color: #86efac; }
+.bubble-icon-wrap--art { background: var(--accent-amber-soft); color: var(--accent-amber); border-color: #fcd34d; }
+.bubble-icon-wrap--game { background: var(--accent-amber-soft); color: #b45309; border-color: #fcd34d; }
+.bubble-icon-wrap--ai { background: var(--accent-blue-soft); color: var(--accent-blue); border-color: #bfdbfe; }
+.bubble-icon-wrap--api { background: var(--accent-blue-soft); color: #1d4ed8; border-color: #bfdbfe; }
+.bubble-icon-wrap--award { background: #ecfccb; color: var(--accent-lime-deep); border-color: #bef264; }
 
 .floating-speech.is-bouncing {
     transform: translateY(-6px) scale(1.04);
@@ -2104,6 +2143,9 @@ main {
 }
 
 .social-row a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     font-size: 0.88rem;
     font-weight: 600;
     color: var(--ink-soft);
