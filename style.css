@@ -940,6 +940,28 @@ main {
     border-radius: var(--radius-pill);
 }
 
+/* YTDown Wide Showcase Card */
+.project-card--ytdown {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr);
+    gap: 24px;
+    align-items: stretch;
+    background: linear-gradient(145deg, #ffffff 50%, #eff6ff 100%);
+    border-color: #bfdbfe;
+}
+
+.ytdown-media {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: stretch;
+}
+
+.media-thumb--light {
+    background: #eef2f7;
+}
+
 .project-card--rust {
     background: linear-gradient(155deg, #ffffff 55%, #fff7ed 100%);
     border-color: #f6c79c;
@@ -2368,7 +2390,8 @@ footer {
         display: none;
     }
 
-    .project-card--sumask {
+    .project-card--sumask,
+    .project-card--ytdown {
         grid-column: span 2;
         grid-template-columns: 1fr;
     }
@@ -2444,11 +2467,13 @@ footer {
         grid-template-columns: 1fr;
     }
 
-    .project-card--sumask {
+    .project-card--sumask,
+    .project-card--ytdown {
         grid-column: span 1;
     }
 
-    .sumask-media {
+    .sumask-media,
+    .ytdown-media {
         grid-template-columns: 1fr;
     }
 

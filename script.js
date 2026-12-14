@@ -387,7 +387,7 @@
             // think (6)
             { expression: "think", topic: "rust", bubble: "Building CodeLibrary in 100% hand-written Rust + GPUI — zero vibe-coding." },
             { expression: "think", topic: "ai", bubble: "What if RPG NPCs combined Behavior Trees, Utility, Auctions, AND GOAP?" },
-            { expression: "think", topic: "rust", bubble: "Designing native desktop apps that feel snappy on Linux, Windows, and macOS." },
+            { expression: "think", topic: "rust", bubble: "Just shipped YTDown — a ~15.7 MB Windows YouTube downloader built with Tauri v2 & Rust!" },
             { expression: "think", topic: "rust", bubble: "Learning Rust from first principles: ownership, lifetimes, and clean architecture." },
             { expression: "think", topic: "youtube", bubble: "Why do NPCs walk slower than your run speed, yet faster than your walk?" },
             { expression: "think", topic: "api", bubble: "Backend & database design: clean schemas today save 100 headaches tomorrow." },
